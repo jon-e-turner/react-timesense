@@ -1,11 +1,6 @@
 import TsEventDetails from '@/components/tsevent-details';
 import TsEventListItemHeader from '@/components/tsevent-list-item';
-import {
-  addTsEvent,
-  deleteTsEvents,
-  getAllTsEvents,
-  updateTsEvent,
-} from '@/db/tsevent-operations';
+import { addTsEvent, deleteTsEvents, getAllTsEvents, updateTsEvent } from '@/db/tsevent-operations';
 import { defaultTheme as styles } from '@/themes/default-theme';
 import { type ITimeSenseEvent } from '@/types/time-sense-event';
 import { UTCDate } from '@date-fns/utc';
@@ -52,11 +47,7 @@ export default function TsEventsList() {
     }
   };
 
-  const handleListItemPropChange = async (
-    id: number,
-    prop?: string,
-    newValue?: string,
-  ) => {
+  const handleListItemPropChange = async (id: number, prop?: string, newValue?: string) => {
     if (prop !== undefined && newValue !== undefined) {
       const existing = tsEvents.find((t) => t.id === id);
       if (!existing) {
@@ -145,9 +136,7 @@ export default function TsEventsList() {
                       onValueChange={(selected) =>
                         selected
                           ? setDeleteSelected([...deleteSelected, item.id])
-                          : setDeleteSelected(
-                              deleteSelected.filter((v) => v !== item.id),
-                            )
+                          : setDeleteSelected(deleteSelected.filter((v) => v !== item.id))
                       }
                     />
                   </View>
@@ -164,9 +153,7 @@ export default function TsEventsList() {
                   style={({ pressed }) => [
                     {
                       flex: 1,
-                      backgroundColor: pressed
-                        ? styles.container.backgroundColor
-                        : styles.logBox.backgroundColor,
+                      backgroundColor: pressed ? styles.container.backgroundColor : styles.logBox.backgroundColor,
                     },
                     styles.wrapperCustom,
                   ]}
@@ -192,11 +179,7 @@ export default function TsEventsList() {
         {inDeleteMode ? (
           <Pressable
             aria-label="remove selected events"
-            onPress={
-              deleteSelected.length > 0
-                ? () => setIsModalVisible(true)
-                : () => swapDeleteModeTo(false)
-            }
+            onPress={deleteSelected.length > 0 ? () => setIsModalVisible(true) : () => swapDeleteModeTo(false)}
             onLongPress={() => swapDeleteModeTo(false)}
           >
             <MaterialIcons

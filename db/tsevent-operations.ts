@@ -28,9 +28,7 @@ export async function addTsEvent(
     });
 
   if (result.changes !== 1) {
-    throw new Error(
-      `Insert operation was expected to change 1 row, actually changed ${result.changes}.`,
-    );
+    throw new Error(`Insert operation was expected to change 1 row, actually changed ${result.changes}.`);
   }
 
   const rowId = result.lastInsertRowId;
@@ -79,7 +77,8 @@ export async function addEventTriggers({
 }
 
 // READ Operations
-export async function getAllTsEvents( // TODO: Paginate this
+export async function getAllTsEvents(
+  // TODO: Paginate this
   db: SQLiteDatabase,
   userOnly: boolean = false,
 ): Promise<ITimeSenseEvent[]> {
@@ -142,10 +141,7 @@ export async function getTsEventById(
  * @param newTsEvent The updated TimeSenseEvent; `newTsEvent.id` must be defined.
  * @returns A Promise that wil resolve to the updated TimeSenseEvent.
  */
-export async function updateTsEvent(
-  db: SQLiteDatabase,
-  newTsEvent: ITimeSenseEvent,
-): Promise<ITimeSenseEvent> {
+export async function updateTsEvent(db: SQLiteDatabase, newTsEvent: ITimeSenseEvent): Promise<ITimeSenseEvent> {
   let updatedTsEvent: ITimeSenseEvent;
 
   return await db
@@ -178,10 +174,7 @@ export async function updateTsEvent(
 
 // DELETE Operations
 
-export async function deleteTsEvents(
-  db: SQLiteDatabase,
-  idsToDelete: number[],
-): Promise<void> {
+export async function deleteTsEvents(db: SQLiteDatabase, idsToDelete: number[]): Promise<void> {
   return await db.withTransactionAsync(async () => {
     for (const id of idsToDelete) {
       db.runAsync(`DELETE FROM eventTriggers WHERE tsEventId = ${id};`);

@@ -17,15 +17,13 @@ export default function AboutScreen() {
       <View style={styles.hr} />
       <View style={styles.infoSection}>
         <Text style={styles.infoText}>
-          This is a trainer project by Jon E. Turner that I hope other
-          neuro-spicy folks also find useful. I am slowly building a more
-          comprehensive app that will include TimeSense as a component, but this
-          app will always be open source and MIT-licensed.
+          This is a trainer project by Jon E. Turner that I hope other neuro-spicy folks also find useful. I am slowly
+          building a more comprehensive app that will include TimeSense as a component, but this app will always be open
+          source and MIT-licensed.
         </Text>
         <Text style={styles.infoText}>
-          My goal was to create a combination reminder and timer app that I
-          would actually use. The name is a play on how ADHD robs you of
-          your&nbsp;
+          My goal was to create a combination reminder and timer app that I would actually use. The name is a play on
+          how ADHD robs you of your&nbsp;
           <Link
             style={styles.link}
             href="https://health.clevelandclinic.org/time-blindness"

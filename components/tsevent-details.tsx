@@ -9,11 +9,7 @@ type TsEventDetailsProps = {
   handleDetailsChange: (id: number, prop?: string, newValue?: string) => void;
 };
 
-export default function TsEventDetails({
-  tsEventId,
-  detailsText,
-  handleDetailsChange,
-}: TsEventDetailsProps) {
+export default function TsEventDetails({ tsEventId, detailsText, handleDetailsChange }: TsEventDetailsProps) {
   const [hasChanges, setHasChanges] = useState(false);
   const [text, setText] = useState<string | undefined>(detailsText);
 
