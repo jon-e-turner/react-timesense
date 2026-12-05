@@ -1,5 +1,5 @@
 import MessageModal from '@/components/message-modal';
-import { renderAsync, screen } from '@testing-library/react-native';
+import { render, screen } from '@testing-library/react-native';
 
 const onRequestClose = jest.fn();
 
@@ -9,7 +9,7 @@ describe('<MessageModal />', () => {
   });
 
   it('Renders default elements correctly', async () => {
-    await renderAsync(
+    await render(
       <MessageModal
         isVisible={true}
         title="test modal"
@@ -26,7 +26,7 @@ describe('<MessageModal />', () => {
   });
 
   it('Renders a warning modal correctly', async () => {
-    await renderAsync(
+    await render(
       <MessageModal
         isVisible={true}
         title="test modal"
@@ -43,7 +43,7 @@ describe('<MessageModal />', () => {
   });
 
   it('Renders an error modal correctly', async () => {
-    await renderAsync(
+    await render(
       <MessageModal
         isVisible={true}
         title="test modal"

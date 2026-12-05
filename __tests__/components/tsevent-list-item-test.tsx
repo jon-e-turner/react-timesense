@@ -1,7 +1,7 @@
 import TsEventListItemHeader from '@/components/tsevent-list-item';
 import type { ITimeSenseEvent } from '@/types/time-sense-event';
 import { UTCDate } from '@date-fns/utc';
-import { renderAsync, screen } from '@testing-library/react-native';
+import { render, screen } from '@testing-library/react-native';
 
 const BASE_TIME = '2026-01-11T12:00:00Z';
 const testTsEvent: ITimeSenseEvent = {
@@ -28,7 +28,7 @@ describe('<TsEventListItemHeader />', () => {
   });
 
   it('Renders all the default elements', async () => {
-    await renderAsync(
+    await render(
       <TsEventListItemHeader
         timeSenseEvent={testTsEvent}
         isSelected={false}
@@ -41,7 +41,7 @@ describe('<TsEventListItemHeader />', () => {
   });
 
   it('Renders correctly with null trigger history', async () => {
-    await renderAsync(
+    await render(
       <TsEventListItemHeader
         // The database returns an array with a single `null` element.
         timeSenseEvent={{ ...testTsEvent, triggerHistory: [null!] }}
@@ -54,7 +54,7 @@ describe('<TsEventListItemHeader />', () => {
   });
 
   it('Renders correctly with no trigger history', async () => {
-    await renderAsync(
+    await render(
       <TsEventListItemHeader
         // Also test with an empty array in case I fix the issue above.
         timeSenseEvent={{ ...testTsEvent, triggerHistory: [] }}
@@ -71,7 +71,7 @@ describe('<TsEventListItemHeader />', () => {
       ...testTsEvent,
       triggerHistory: [testTsEvent.triggerHistory[1]],
     };
-    await renderAsync(
+    await render(
       <TsEventListItemHeader
         // The database returns an array with a single `null` element.
         timeSenseEvent={oneTrigger}
@@ -87,12 +87,9 @@ describe('<TsEventListItemHeader />', () => {
   it('Renders correctly regardless of trigger history entry order', async () => {
     const oneTrigger = {
       ...testTsEvent,
-      triggerHistory: [
-        testTsEvent.triggerHistory[1],
-        testTsEvent.triggerHistory[0],
-      ],
+      triggerHistory: [testTsEvent.triggerHistory[1], testTsEvent.triggerHistory[0]],
     };
-    await renderAsync(
+    await render(
       <TsEventListItemHeader
         // The database returns an array with a single `null` element.
         timeSenseEvent={oneTrigger}
