@@ -39,9 +39,7 @@ export default function TimeSinceDisplay({ lastTrigger = new UTCDate() }) {
 
   return (
     <View style={styles.eliTimerView}>
-      <Text style={styles.eliTimerText}>
-        {formatDuration(timeSince, refreshInterval)}
-      </Text>
+      <Text style={styles.eliTimerText}>{formatDuration(timeSince, refreshInterval)}</Text>
     </View>
   );
 }
@@ -56,17 +54,12 @@ function formatDuration(duration: Duration, refreshInterval: number): string {
     seconds: duration.seconds ?? 0,
   };
 
-  const yearsPart =
-    normalizedDuration.years > 0 ? `${normalizedDuration.years}` : '0';
-  const monthsPart =
-    normalizedDuration.months > 0 ? `${normalizedDuration.months}` : '0';
-  const daysPart =
-    normalizedDuration.days > 0 ? `${normalizedDuration.days}` : '0';
+  const yearsPart = normalizedDuration.years > 0 ? `${normalizedDuration.years}` : '0';
+  const monthsPart = normalizedDuration.months > 0 ? `${normalizedDuration.months}` : '0';
+  const daysPart = normalizedDuration.days > 0 ? `${normalizedDuration.days}` : '0';
   const hoursPart =
     normalizedDuration.hours > 0
-      ? normalizedDuration.hours < 10 &&
-        normalizedDuration.years === 0 &&
-        normalizedDuration.days === 0
+      ? normalizedDuration.hours < 10 && normalizedDuration.years === 0 && normalizedDuration.days === 0
         ? `0${normalizedDuration.hours}`
         : `${normalizedDuration.hours}`
       : '00';
@@ -90,9 +83,7 @@ function formatDuration(duration: Duration, refreshInterval: number): string {
       return `${daysPart}D ${hoursPart}:${minutesPart}`;
     case ONE_DAY:
     default:
-      return `${
-        yearsPart === '0' ? '' : yearsPart + 'Y '
-      }${monthsPart}M ${daysPart}D`;
+      return `${yearsPart === '0' ? '' : yearsPart + 'Y '}${monthsPart}M ${daysPart}D`;
   }
 }
 

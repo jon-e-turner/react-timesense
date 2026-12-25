@@ -10,8 +10,8 @@ export async function initDatabaseConnection(db: SQLiteDatabase) {
 }
 
 /**
- *
  * @param db A SQLiteDatabase object, as created by connectSQLiteDb
+ *
  * @returns A Promise containing the same `db` object as passed in, to enable chaining.
  */
 export async function migrateDbIfNeeded(db: SQLiteDatabase) {

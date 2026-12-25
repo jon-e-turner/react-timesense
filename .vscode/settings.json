@@ -11,8 +11,7 @@
     "worklets"
   ],
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit",
-    "source.fixAll.prettier": "always",
+    "source.format.oxc": "always",
     "source.organizeImports": "explicit",
     "source.sortMembers": "explicit"
   }

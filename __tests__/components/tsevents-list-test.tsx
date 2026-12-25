@@ -2,11 +2,7 @@ import TsEventsList from '@/components/tsevents-list';
 import { addTsEvent, getAllTsEvents } from '@/db/tsevent-operations';
 import type { ITimeSenseEvent } from '@/types/time-sense-event';
 import { UTCDate } from '@date-fns/utc';
-import {
-  fireEventAsync,
-  renderAsync,
-  screen,
-} from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 import { SQLiteDatabase } from 'expo-sqlite';
 
 // Fix for https://github.com/expo/expo/issues/21434
@@ -59,7 +55,7 @@ describe('<TsEventsList />', () => {
   it('Renders the default elements', async () => {
     jest.mocked(getAllTsEvents).mockResolvedValue([]);
 
-    await renderAsync(<TsEventsList />);
+    await render(<TsEventsList />);
 
     screen.getByLabelText('main screen');
     screen.getByLabelText('list of events');
@@ -70,7 +66,7 @@ describe('<TsEventsList />', () => {
   it('Renders an event list correctly', async () => {
     jest.mocked(getAllTsEvents).mockResolvedValue(itemList);
 
-    await renderAsync(<TsEventsList />);
+    await render(<TsEventsList />);
 
     const tsEventListItems = screen.getAllByTestId(/listItem\d+/);
     screen.getByLabelText('main screen');
@@ -88,8 +84,8 @@ describe('<TsEventsList />', () => {
       triggerHistory: [],
     });
 
-    await renderAsync(<TsEventsList />);
-    await fireEventAsync(screen.getByLabelText('add new event'), 'press');
+    await render(<TsEventsList />);
+    await fireEvent(screen.getByLabelText('add new event'), 'press');
 
     const tsEventListItems = screen.getAllByTestId(/listItem\d+/);
     expect(tsEventListItems).toHaveLength(3);
@@ -99,24 +95,24 @@ describe('<TsEventsList />', () => {
   it('Expands and collapses list items on long-press', async () => {
     jest.mocked(getAllTsEvents).mockResolvedValue(itemList);
 
-    await renderAsync(<TsEventsList />);
+    await render(<TsEventsList />);
 
     // Open one.
-    await fireEventAsync(screen.getByTestId('listItem1'), 'longPress');
+    await fireEvent(screen.getByTestId('listItem1'), 'longPress');
     // jest doesn't automatically call pressOut with longPress, but there is logic
     // on the event handler.
-    await fireEventAsync(screen.getByTestId('listItem1'), 'pressOut');
+    await fireEvent(screen.getByTestId('listItem1'), 'pressOut');
     screen.getByTestId('listItem1Details');
 
     // Open the second.
-    await fireEventAsync(screen.getByTestId('listItem2'), 'longPress');
-    await fireEventAsync(screen.getByTestId('listItem2'), 'pressOut');
+    await fireEvent(screen.getByTestId('listItem2'), 'longPress');
+    await fireEvent(screen.getByTestId('listItem2'), 'pressOut');
     screen.getByTestId('listItem1Details');
     screen.getByTestId('listItem2Details');
 
     // Close the second.
-    await fireEventAsync(screen.getByTestId('listItem2'), 'longPress');
-    await fireEventAsync(screen.getByTestId('listItem2'), 'pressOut');
+    await fireEvent(screen.getByTestId('listItem2'), 'longPress');
+    await fireEvent(screen.getByTestId('listItem2'), 'pressOut');
     screen.getByTestId('listItem1Details');
     expect(() => screen.getByTestId('listItem2Details')).toThrow();
   });
@@ -124,18 +120,15 @@ describe('<TsEventsList />', () => {
   it('Switches to/from delete mode on add/remove button long press', async () => {
     jest.mocked(getAllTsEvents).mockResolvedValue(itemList);
 
-    await renderAsync(<TsEventsList />);
+    await render(<TsEventsList />);
 
     // Enter delete mode
-    await fireEventAsync(screen.getByLabelText('add new event'), 'longPress');
+    await fireEvent(screen.getByLabelText('add new event'), 'longPress');
     screen.getByTestId('removeListItem1');
     screen.getByTestId('removeListItem2');
 
     // Exit delete mode
-    await fireEventAsync(
-      screen.getByLabelText('remove selected events'),
-      'longPress',
-    );
+    await fireEvent(screen.getByLabelText('remove selected events'), 'longPress');
     expect(() => screen.getByTestId('removeListItem1')).toThrow();
     expect(() => screen.getByTestId('removeListItem2')).toThrow();
   });

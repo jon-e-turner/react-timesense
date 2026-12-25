@@ -10,13 +10,7 @@ type Props = PropsWithChildren<{
   onRequestClose: () => void;
 }>;
 
-export default function MessageModal({
-  isVisible,
-  title,
-  messageType = 'info',
-  children,
-  onRequestClose,
-}: Props) {
+export default function MessageModal({ isVisible, title, messageType = 'info', children, onRequestClose }: Props) {
   return (
     <Modal
       animationType="fade"

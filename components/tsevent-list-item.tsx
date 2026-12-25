@@ -1,44 +1,35 @@
+import TimeSinceDisplay from '@/components/time-since-display';
 import { defaultTheme } from '@/themes/default-theme';
 import type { HistoryTag } from '@/types/history-tag';
 import type { ITimeSenseEvent } from '@/types/time-sense-event';
 import { UTCDate } from '@date-fns/utc';
 import { MaterialIcons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
-import TimeSinceDisplay from './time-since-display';
 
 type TsEventListItemHeaderProps = {
   timeSenseEvent: ITimeSenseEvent;
   isSelected: boolean;
 };
 
-function getLatestTrigger(
-  history: { tags: HistoryTag[]; timestamp: UTCDate }[],
-): UTCDate | undefined {
+function getLatestTrigger(history: { tags: HistoryTag[]; timestamp: UTCDate }[]): UTCDate | undefined {
   switch (history.length) {
     case 0:
       return undefined;
     case 1:
       return new UTCDate(history[0].timestamp);
     default:
-      return new UTCDate(
-        history.reduce((a, b) => (a.timestamp > b.timestamp ? a : b)).timestamp,
-      );
+      return new UTCDate(history.reduce((a, b) => (a.timestamp > b.timestamp ? a : b)).timestamp);
   }
 }
 
-export default function TsEventListItemHeader({
-  timeSenseEvent,
-  isSelected,
-}: TsEventListItemHeaderProps) {
+export default function TsEventListItemHeader({ timeSenseEvent, isSelected }: TsEventListItemHeaderProps) {
   return (
     <View
       id={timeSenseEvent.id.toString()}
       style={{ flexDirection: 'column' }}
     >
       <View
-        aria-label={`${timeSenseEvent.name}-${
-          isSelected ? '' : 'not-'
-        }selected`}
+        aria-label={`${timeSenseEvent.name}-${isSelected ? '' : 'not-'}selected`}
         style={styles.tsEventListItem}
       >
         <MaterialIcons
@@ -48,9 +39,7 @@ export default function TsEventListItemHeader({
         <Text style={styles.eliTitle}>{timeSenseEvent.name}</Text>
         <View style={{ ...styles.wrapperCustom, justifyContent: 'center' }}>
           {timeSenseEvent.triggerHistory[0] !== null ? (
-            <TimeSinceDisplay
-              lastTrigger={getLatestTrigger(timeSenseEvent.triggerHistory)}
-            />
+            <TimeSinceDisplay lastTrigger={getLatestTrigger(timeSenseEvent.triggerHistory)} />
           ) : null}
         </View>
       </View>
