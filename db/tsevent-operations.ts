@@ -132,13 +132,13 @@ export async function getTsEventById(
 // UPDATE Operations
 
 /**
- * Use this function to update an existing `TimeSenseEvent `record. The `id` is assigned
- * by the database and is immutable. Since `eventTriggers` are considered immutable in
- * the library's data model, this function also does not update the trigger history. Use
- * either `addEventTrigger()` or `deleteEventTrigger()` as appropriate instead.
+ * Use this function to update an existing `TimeSenseEvent `record. The `id` is assigned by the database and is
+ * immutable. Since `eventTriggers` are considered immutable in the library's data model, this function also does not
+ * update the trigger history. Use either `addEventTrigger()` or `deleteEventTrigger()` as appropriate instead.
  *
  * @param db The database context.
  * @param newTsEvent The updated TimeSenseEvent; `newTsEvent.id` must be defined.
+ *
  * @returns A Promise that wil resolve to the updated TimeSenseEvent.
  */
 export async function updateTsEvent(db: SQLiteDatabase, newTsEvent: ITimeSenseEvent): Promise<ITimeSenseEvent> {

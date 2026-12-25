@@ -9,6 +9,11 @@
   "singleQuote": true,
   "singleAttributePerLine": true,
   "printWidth": 120,
-  "sortPackageJson": false,
-  "ignorePatterns": []
+  "ignorePatterns": [],
+  "jsdoc": {
+    "addDefaultToDescription": true,
+    "bracketSpacing": true,
+    "preferCodeFences": true,
+    "separateReturnsFromParam": true
+  }
 }
